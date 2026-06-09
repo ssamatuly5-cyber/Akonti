@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Аконти мені кешірші ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f8c9d2;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    font-size:45px;
+}
+
+h2{
+    font-size:25px;
+}
+
+img{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:20px;
+    border:5px solid white;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+button{
+    padding:15px 35px;
+    font-size:22px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#yes{
+    background:green;
+    color:white;
+}
+
+#no{
+    background:red;
+    color:white;
+    position:relative;
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:25px;
+    animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+    from{ transform:translateY(-100px); }
+    to{ transform:translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="akonti.jpg">
+
+<h1>Аконти мені кешірші ❤️</h1>
+
+<h2>Кешіресің бе?</h2>
+
+<button id="yes">Ия ❤️</button>
+<button id="no">Жоқ 😡</button>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", () => {
+    let x = Math.random() * (window.innerWidth - 120);
+    let y = Math.random() * (window.innerHeight - 120);
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+document.getElementById("yes").onclick = () => {
+    document.body.innerHTML = `
+    <h1 style="text-align:center;margin-top:200px;font-size:55px;">
+    ❤️ Рахмет жаным ❤️
+    <br>
+    Мен сені қатты жақсы көремін
+    </h1>`;
+};
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize = Math.random()*30+20+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
